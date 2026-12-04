@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host --port 5180 --strictPort",
     "build": "tsc --noEmit && vite build",
+    "deploy": "powershell -ExecutionPolicy Bypass -File scripts/deploy.ps1",
     "preview": "vite preview --host --port 5180 --strictPort"
   },
   "devDependencies": {
