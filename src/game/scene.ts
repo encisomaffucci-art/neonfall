@@ -10,7 +10,6 @@ import {
 import {
   ENEMY,
   ENEMY_KINDS,
-  HERO,
 } from './config'
 import { Effects } from './effects'
 import { Sim, type InputState, type SimEvent } from './sim'
@@ -972,7 +971,7 @@ export class Game {
 
       const facing = Math.atan2(hy - y, hx - x)
       const flash = enemy.flash > 0
-      const mr = r * 1.08
+      const mr = r * 1.35
 
       if (enemy.kind === 'boss') {
         drawBossModel(
@@ -1098,24 +1097,6 @@ export class Game {
 
     if (!showActors) return
 
-    if (hero.aiming) {
-      ctx.save()
-      ctx.translate(
-        hx + Math.cos(hero.aim) * HERO.aimLength,
-        hy + Math.sin(hero.aim) * HERO.aimLength,
-      )
-      ctx.rotate(hero.aim)
-      ctx.beginPath()
-      ctx.moveTo(7, 0)
-      ctx.lineTo(-5, -5)
-      ctx.lineTo(-2, 0)
-      ctx.lineTo(-5, 5)
-      ctx.closePath()
-      ctx.fillStyle = 'rgba(200,250,255,0.95)'
-      ctx.fill()
-      ctx.restore()
-    }
-
     ctx.save()
     if (hero.invuln > 0) {
       ctx.globalAlpha = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(this.anim * 28))
@@ -1126,7 +1107,7 @@ export class Game {
     ctx.fillStyle = 'rgba(67,224,255,0.14)'
     ctx.fill()
 
-    drawHeroModel(ctx, hx, hy, hero.radius * 1.15, hero.aim, this.anim)
+    drawHeroModel(ctx, hx, hy, hero.radius * 1.5, hero.aim, this.anim)
 
     const orbitCount = sim.mods.orbits
     if (orbitCount > 0) {
